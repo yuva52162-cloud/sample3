@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Canvas Game Engine</title>
+  <meta name="description" content="Responsive HTML5 Canvas game engine starter project." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-app" class="game-app">
+    <!-- Top HUD Bar -->
+    <header class="hud" aria-label="Game status">
+      <div class="hud__group">
+        <span class="hud__brand">GAME</span>
+        <div class="hud__stat">
+          <span class="hud__label">Score</span>
+          <span id="hud-score" class="hud__value">0</span>
+        </div>
+        <div class="hud__stat">
+          <span class="hud__label">Best</span>
+          <span id="hud-best" class="hud__value">0</span>
+        </div>
+      </div>
+
+      <div class="hud__group hud__actions">
+        <span id="hud-status" class="hud__badge" data-state="menu">Ready</span>
+        <button id="btn-debug" class="btn btn--ghost" type="button" title="Toggle debug info (F)" aria-pressed="false">
+          FPS
+        </button>
+        <button id="btn-pause" class="btn btn--ghost" type="button" title="Pause / Resume (P or Esc)" disabled>
+          Pause
+        </button>
+        <button id="btn-restart" class="btn btn--ghost" type="button" title="Restart (R)">
+          Restart
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Canvas Stage -->
+    <main class="stage-container">
+      <div id="canvas-wrapper" class="canvas-wrapper">
+        <canvas
+          id="game-canvas"
+          class="game-canvas"
+          width="960"
+          height="540"
+          aria-label="Game canvas"
+        >
+          Your browser does not support the HTML5 Canvas element.
+        </canvas>
+
+        <!-- UI Overlays (Menu / Pause / Game Over) -->
+        <div id="overlay-menu" class="overlay overlay--visible" role="dialog" aria-labelledby="menu-title">
+          <div class="overlay__card">
+            <h1 id="menu-title" class="overlay__title">Game Engine Ready</h1>
+            <p class="overlay__text">
+              Responsive Canvas loop, HiDPI scaling, fixed-timestep updates, and input management are initialized.
+            </p>
+            <div class="overlay__controls">
+              <button id="btn-start" class="btn btn--primary" type="button">Start Game</button>
+            </div>
+            <p class="overlay__hint">
+              Press <kbd>Enter</kbd> or <kbd>Space</kbd> to start &middot; <kbd>P</kbd> to pause &middot; <kbd>F</kbd> for debug
+            </p>
+          </div>
+        </div>
+
+        <div id="overlay-pause" class="overlay" role="dialog" aria-labelledby="pause-title" aria-hidden="true">
+          <div class="overlay__card">
+            <h2 id="pause-title" class="overlay__title">Paused</h2>
+            <p class="overlay__text">Game loop is paused.</p>
+            <div class="overlay__controls">
+              <button id="btn-resume" class="btn btn--primary" type="button">Resume</button>
+              <button id="btn-pause-restart" class="btn btn--secondary" type="button">Restart</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-gameover" class="overlay" role="dialog" aria-labelledby="gameover-title" aria-hidden="true">
+          <div class="overlay__card">
+            <h2 id="gameover-title" class="overlay__title">Game Over</h2>
+            <p class="overlay__text">
+              Final Score: <strong id="gameover-score">0</strong>
+            </p>
+            <div class="overlay__controls">
+              <button id="btn-retry" class="btn btn--primary" type="button">Play Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Info Bar -->
+    <footer class="footer">
+      <span>Move: <kbd>WASD</kbd> / <kbd>Arrows</kbd> or Pointer</span>
+      <span id="viewport-info" class="footer__meta">960 &times; 540</span>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
